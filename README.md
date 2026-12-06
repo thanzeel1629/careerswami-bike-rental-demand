@@ -1,116 +1,168 @@
-# Data Science & Machine Learning student starter kit
+# Bike Rental Demand Prediction
 
-This kit fills the practical setup and starter-file gaps in the Classroom project. Read it with assignment 00 and the editable student workbook. It contains learning inputs and blank templates, not a finished submission.
+**CareerSwami – Data Science & Machine Learning Internship**
 
-## Start in 30 to 60 minutes
+## 1. Project Overview
 
-You need Python, basic data frames and a notebook/script. Follow the Python/scikit-learn guides. Use a virtual environment and record exact versions; a CPU is sufficient.
+This project focuses on predicting bike rental demand using Python and Machine Learning techniques.
 
-1. Download and extract this ZIP into your own project folder. Open student-workbook.docx in a compatible editor or upload your own copy to Google Docs. Open CSVs using Excel, Calc or your chosen data tool; preserve an untouched raw copy. Open this README in a text editor, or use student-guide.html in a browser.
-2. Read starter-brief.txt and the clarifications below. Create Brief, Research, Build, Test and Final folders.
-3. Record your tool/version, one learning goal and a realistic 6–8 hours/week schedule. Complete one tiny example before scaling up.
-4. Use worksheet-01.csv through worksheet-06.csv for the matching checkpoint; CSVs are blank, expandable templates and do not contain formulas. Calculate in your own working file. The DOCX has the worked examples and room for narrative.
-5. Keep evidence-log.csv and file-index.csv throughout. A blank or not-run test is not a pass.
+The project uses 180 days of synthetic bike rental data to understand how different factors influence bike rental demand and to evaluate prediction models.
 
-## Project rules and worked checks
+The main objective is to build a reliable prediction approach and compare Machine Learning models against simple baseline forecasting methods.
 
-A standard-library generator and generated 180-row CSV are supplied. It draws temperature noise, then rain, then demand noise separately for each day using Python random.Random(42), with days 1–180, radians in sin(day/28), Python round and weekday=day%7. This fixes ambiguity between random libraries and draw order. Re-run it and compare the output to the supplied CSV. Use days 1–120 training, 121–150 validation, 151–180 test. Keep test outcomes out of EDA/model selection until the final freeze. State the prediction time: this exercise assumes same-day weather features are known; do not call it a next-day forecast without a weather-availability assumption. MAE is mean absolute error; baseline predicts training-mean demand. Fit transformations only on training; define missing/invalid input behaviour.
+## 2. Project Objectives
 
-## Six checkpoints
+- Generate a reproducible dataset containing 180 days of data.
+- Perform Exploratory Data Analysis (EDA).
+- Understand the relationship between temperature, rain, weekdays and bike demand.
+- Split the dataset into training, validation and testing sets.
+- Build naive forecasting baselines.
+- Develop Linear Regression models.
+- Evaluate model performance using Mean Absolute Error (MAE).
+- Compare Machine Learning predictions with baseline predictions.
 
-### 01 Frame and generate
+## 3. Technologies Used
 
-Target: project Day 7.
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Google Colab
+- GitHub
 
-Task: Define decision,prediction time,features;generate data.
+## 4. Dataset Description
 
-Hand in: Brief,generation code and dictionary.
+The dataset contains 180 days of synthetic bike rental information.
 
-Worked method: With Day 1 indexing, weekday = day mod 7. State that convention; generate temp, rain, then noise in the documented order.
+### Dataset Features
 
-Acceptance check: Clearly label synthetic data and feature availability.
+| Feature | Description |
+|---|---|
+| day | Sequential day number |
+| weekday | Day of the week (0–6) |
+| temp | Temperature value |
+| rain | Rain indicator (1 = Rain, 0 = No Rain) |
+| demand | Number of bikes rented |
 
-### 02 Explore without leakage
+### Dataset Generation
 
-Target: project Day 14.
+The dataset is generated using Python with a fixed random seed of 42 to ensure reproducibility.
 
-Task: Profile patterns and establish chronological windows/baseline.
+The demand is generated using temperature, rain, weekday and random noise.
 
-Hand in: EDA,split diagram and naive forecast.
+## 5. Project Methodology
 
-Worked method: A naive baseline can predict the training mean. Compute its validation MAE without using validation demand to fit that mean.
+### Step 1 – Dataset Generation
 
-Acceptance check: Keep test untouched;explain why random split misleads.
+Generated 180 days of synthetic bike rental data using Python.
 
-### 03 Train a small model
+### Step 2 – Reproducibility Check
 
-Target: project Day 21.
+Executed the data generation script multiple times and verified that the generated datasets were identical.
 
-Task: Fit simple linear/tree model and compare with baseline.
+### Step 3 – Exploratory Data Analysis (EDA)
 
-Hand in: Training code,MAE table and preprocessing notes.
+Performed statistical analysis and created visualizations to understand:
 
-Worked method: MAE = mean(abs(actual − prediction)). Fit any scaler on training rows only, then transform validation rows.
+- Bike rental demand distribution.
+- Temperature versus bike demand.
+- Rain versus bike demand.
+- Weekday versus bike demand.
 
-Acceptance check: Fit preprocessing on training only;same validation window.
+### Step 4 – Data Splitting
 
-### 04 Understand failures
+The dataset was divided sequentially.
 
-Target: project Day 28.
+| Dataset | Day Range | Records |
+|---|---|---:|
+| Training | 1–120 | 120 |
+| Validation | 121–150 | 30 |
+| Testing | 151–180 | 30 |
 
-Task: Analyse errors by rain,weekday,demand and invalid inputs.
+Random shuffling was avoided to preserve time order.
 
-Hand in: Error analysis,robustness checks and model card draft.
+### Step 5 – Baseline Models
 
-Worked method: Compare rainy and dry rows with their counts. A low-count slice may not support a strong conclusion.
+Two naive forecasting approaches were evaluated:
 
-Acceptance check: Do not tune on test;include baseline-winning cases.
+1. Training Mean – Predicts the average demand from the training dataset.
+2. Yesterday's Demand – Uses the previous day's actual demand to predict the next day.
 
-### 05 Improve with discipline
+### Step 6 – Machine Learning Models
 
-Target: project Day 35.
+Two Linear Regression models were developed:
 
-Task: Make one justified change;evaluate once on held-out test.
+- Linear Regression using weekday as a feature.
+- Improved Linear Regression using weekday and previous-day demand.
 
-Hand in: Experiment log,final metrics and limitations.
+### Step 7 – Model Evaluation
 
-Worked method: Choose the final model before evaluating Days 151–180. Repeated test-set tuning turns the test into validation data.
+All models were evaluated using Mean Absolute Error (MAE).
 
-Acceptance check: Record hypothesis;synthetic accuracy is not deployment readiness.
+A lower MAE indicates better prediction performance.
 
-### 06 Deliver reproducible science
+## 6. Model Performance
 
-Target: project Day 45.
+### Validation Results
 
-Task: Package generation,training,evaluation,prediction example.
+| Model | MAE |
+|---|---:|
+| Training Mean | 23.81 |
+| Yesterday's Demand | 12.33 |
+| Linear Regression | 23.83 |
+| Improved Linear Regression | 13.49 |
 
-Hand in: Code,requirements,model card and5slides.
+### Test Results
 
-Worked method: Record seed 42, generation order and package versions. Synthetic performance does not establish readiness for a real bike scheme.
+| Model | MAE |
+|---|---:|
+| Improved Linear Regression | 12.96 |
+| Yesterday's Demand | 15.03 |
 
-Acceptance check: Fresh run reproduces results within stated tolerance;explain failure conditions.
+### Result Analysis
 
-## Submission and feedback
+- Yesterday's Demand achieved the lowest validation MAE of 12.33.
+- Improved Linear Regression achieved a validation MAE of 13.49.
+- Improved Linear Regression achieved a test MAE of 12.96.
+- On the test dataset, Improved Linear Regression performed better than Yesterday's Demand baseline.
 
-Day 1 is the learner start date agreed with the mentor. The Classroom targets are relative; no fixed calendar deadline is imposed by this master class. Complete 00, checkpoints 01–06 and the final handover. Checkpoint 07 is optional and needs an agreed extension scope. There is no automatic completion/certificate threshold; the mentor reviews the evidence against the published criteria. No response-time guarantee is specified; confirm review timing with your mentor.
+The previous-day demand feature assumes that the previous day's actual demand is available when making each next-day prediction.
 
-In the matching assignment, choose Add or create, attach your own completed worksheet and required project files or viewable links, then Turn in. Include editable source and a PDF or README explaining how to inspect it. A screenshot alone cannot replace working code/model where required. Use CS_Track_Wxx_YourName_v1 and increase the version after feedback. Check reviewer access without making private work publicly editable.
+## 7. Conclusion
 
-If blocked, spend 20 minutes reducing the problem, record expected/actual results and attempts, then ask one focused question in a private comment. If peers are unavailable, use the stated self-review/role-play alternative and label it. A real runnable environment is required for coding tracks; resolve access before committing. Do not present a simulation as a real test or claim measured improvements without evidence. Credit external work and AI assistance and explain your own checks. No purchase, public deployment or real outreach is required.
+This project demonstrates the process of generating data, performing exploratory analysis, building baseline forecasting methods and developing Machine Learning models.
 
-## Final handover checklist
+The Improved Linear Regression model performed better than the naive baseline on the final test dataset, although it did not outperform the baseline on validation data.
 
-- Editable source opens from a fresh extracted copy.
-- README gives exact setup, start, reset and test steps where relevant.
-- Raw and working data, assumptions and units are distinguishable.
-- Every required deliverable is in the file index.
-- Tests have actual evidence, including failures and unresolved limits.
-- Rights, sources and AI assistance are disclosed.
-- Final reflection states one limitation and a next step.
+The project highlights the importance of time-based data splitting, baseline comparison and honest model evaluation.
 
-## Official learning references
+## 8. Limitations
 
-- python: https://docs.python.org/3/tutorial/
-- ml: https://scikit-learn.org/stable/getting_started.html
+- The dataset is synthetic and contains only 180 days of data.
+- The results do not establish real-world bike rental forecasting performance.
+- The models use a limited number of input features.
+- Prediction performance may differ when applied to real-world datasets.
+- The improved model assumes previous-day actual demand is available.
 
-Use the current official setup instructions and record your actual versions. These references supplement the self-contained project brief.
+## 9. Project Files
+
+| File | Description |
+|---|---|
+| `Bike_rental_project.ipynb` | Complete project implementation |
+| `generate_data.py` | Dataset generation script |
+| `bike_demand.csv` | Generated bike rental dataset |
+| `README.md` | Project documentation |
+
+## 10. Author
+
+**Thanzeel Ahmed**
+
+CareerSwami – Data Science & Machine Learning Internship
+
+**Project:** Predict Bike-Rental Demand Without Fooling Yourself
+
+---
+
+*This project uses synthetic data for educational and internship purposes.*
